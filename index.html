@@ -20,6 +20,7 @@ h1{font-size:28px;margin:0;letter-spacing:-.02em}
 p{margin:0;color:var(--sl)}
 button{min-height:52px;border:0;border-radius:14px;background:var(--tint);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 button.done{background:var(--ok)}
+#c{background:var(--card);border-radius:14px;padding:12px 14px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;user-select:all;-webkit-user-select:all;color:var(--ink);text-align:left}
 ol{background:var(--card);border-radius:14px;margin:0;padding:14px 16px 14px 36px;text-align:left;display:grid;gap:6px;font-size:15px}
 </style>
 </head>
@@ -28,14 +29,15 @@ ol{background:var(--card);border-radius:14px;margin:0;padding:14px 16px 14px 36p
   <div class="ic" id="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <h1 id="t">Anmeldung bestätigt</h1>
   <p id="s">Jetzt nur noch den Code in deine App übernehmen.</p>
+  <div id="c" aria-label="Dein Code"></div>
   <button id="b" type="button">Code kopieren</button>
-  <ol id="o"><li>Auf "Code kopieren" tippen.</li><li>Zurück zu "Meine Finanzen".</li><li>Ins Feld einfügen und "Verbindung abschließen" drücken.</li></ol>
+  <ol id="o"><li>Auf "Code kopieren" tippen. Klappt das nicht, den Code oben markieren und kopieren.</li><li>Zurück zu "Meine Finanzen".</li><li>Ins Feld einfügen und "Verbindung abschließen" drücken.</li></ol>
 </main>
 <script>
 {
 const q=new URLSearchParams(location.search),err=q.get('error'),code=q.get('code');
 const $=i=>document.getElementById(i);
-if(err||!code){$('ic').className='ic bad';$('ic').innerHTML='<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>';$('t').textContent=err?'Anmeldung abgebrochen':'Kein Code gefunden';$('s').textContent=err?(q.get('error_description')||err):'Bitte die Verbindung in der App neu starten.';$('b').hidden=true;$('o').hidden=true}
+if(err||!code){$('ic').className='ic bad';$('ic').innerHTML='<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>';$('t').textContent=err?'Anmeldung abgebrochen':'Kein Code gefunden';$('s').textContent=err?(q.get('error_description')||err):'Bitte die Verbindung in der App neu starten.';$('b').hidden=true;$('o').hidden=true;$('c').hidden=true}else{$('c').textContent=code}
 $('b').onclick=async()=>{const text=location.href;try{await navigator.clipboard.writeText(text)}catch{const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();document.execCommand('copy');t.remove()}$('b').textContent='Kopiert';$('b').className='done'};
 }
 </script>
