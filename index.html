@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Finanz-Sync</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Havn</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect x='28' y='28' width='200' height='200' rx='46' fill='%23124739'/%3E%3Cpath fill='%23fbfaf5' d='M74 99a4 4 0 0 1 4-4h19a4 4 0 0 1 4 4v34C123 133 141 122 155 99V77a4 4 0 0 1 4-4h19a4 4 0 0 1 4 4v102a4 4 0 0 1-4 4h-19a4 4 0 0 1-4-4v-43C141 152 123 160 101 160v19a4 4 0 0 1-4 4H78a4 4 0 0 1-4-4Z'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#000,#fff);--sl:light-dark(#3c3c4399,#ebebf599);--tint:light-dark(#007aff,#0a84ff);--ok:light-dark(#248a3d,#30d158);--bad:light-dark(#d70015,#ff453a)}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;display:grid;place-items:center;padding:24px}
 main{width:min(420px,100%);display:grid;gap:18px;text-align:center}
@@ -28,16 +30,16 @@ ol{background:var(--card);border-radius:14px;margin:0;padding:14px 16px 14px 36p
 <main id="m">
   <div class="ic" id="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <h1 id="t">Anmeldung bestätigt</h1>
-  <p id="s">Jetzt nur noch den Code in deine App übernehmen.</p>
+  <p id="s">Jetzt nur noch den Code in Havn einfügen.</p>
   <div id="c" aria-label="Dein Code"></div>
   <button id="b" type="button">Code kopieren</button>
-  <ol id="o"><li>Auf "Code kopieren" tippen. Klappt das nicht, den Code oben markieren und kopieren.</li><li>Zurück zu "Havn".</li><li>Ins Feld einfügen und "Verbindung abschließen" drücken.</li></ol>
+  <ol id="o"><li>Auf "Code kopieren" tippen. Klappt das nicht, den Code oben markieren und kopieren.</li><li>Havn öffnen.</li><li>Ins Feld einfügen und "Verbindung abschließen" drücken.</li></ol>
 </main>
 <script>
 {
 const q=new URLSearchParams(location.search),err=q.get('error'),code=q.get('code');
 const $=i=>document.getElementById(i);
-if(err||!code){$('ic').className='ic bad';$('ic').innerHTML='<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>';$('t').textContent=err?'Anmeldung abgebrochen':'Kein Code gefunden';$('s').textContent=err?(q.get('error_description')||err):'Bitte die Verbindung in der App neu starten.';$('b').hidden=true;$('o').hidden=true;$('c').hidden=true}else{$('c').textContent=code}
+if(err||!code){$('ic').className='ic bad';$('ic').innerHTML='<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>';$('t').textContent=err?'Anmeldung abgebrochen':'Kein Code gefunden';$('s').textContent='Starte die Verbindung in Havn neu.'+(err&&err!=='access_denied'?' ('+(q.get('error_description')||err).slice(0,160)+')':'');$('b').hidden=true;$('o').hidden=true;$('c').hidden=true}else{$('c').textContent=code}
 $('b').onclick=async()=>{const text=location.href;try{await navigator.clipboard.writeText(text)}catch{const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();document.execCommand('copy');t.remove()}$('b').textContent='Kopiert';$('b').className='done'};
 }
 </script>
